@@ -9,5 +9,5 @@ on:
     - cron: "0 5 * * 1"
 jobs:
   security:
-    uses: matteocervelli/adlimen-cicd/.forgejo/workflows/security.yml@v3.6.3
+    uses: matteocervelli/adlimen-cicd/.forgejo/workflows/security.yml@f6ca147a8e132e4d5dc89253fb5300474dc3159b
     secrets: inherit
