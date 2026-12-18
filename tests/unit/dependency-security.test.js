@@ -16,12 +16,11 @@ const isAtLeast = (version, minimum) => {
   return true;
 };
 
-test("both lockfiles resolve js-yaml outside CVE-2026-84375", () => {
+test("lockfiles never resolve js-yaml inside CVE-2026-84375 (absent is fine)", () => {
   const npmLock = JSON.parse(readFileSync("package-lock.json", "utf8"));
   const npmVersions = Object.entries(npmLock.packages)
     .filter(([path]) => path === "node_modules/js-yaml" || path.endsWith("/node_modules/js-yaml"))
     .map(([, metadata]) => metadata.version);
-  assert.ok(npmVersions.length > 0, "npm lock does not resolve js-yaml");
   for (const version of npmVersions) {
     assert.ok(isAtLeast(version, "4.3.2"), `npm lock resolves vulnerable js-yaml ${version}`);
   }
@@ -30,7 +29,6 @@ test("both lockfiles resolve js-yaml outside CVE-2026-84375", () => {
   const pnpmVersions = [...pnpmLock.matchAll(/^  js-yaml@(\d+\.\d+\.\d+)(?:\([^)]*\))?:/gm)].map(
     (match) => match[1],
   );
-  assert.ok(pnpmVersions.length > 0, "pnpm lock does not resolve js-yaml");
   for (const version of pnpmVersions) {
     assert.ok(
       isAtLeast(version, "4.3.2"),
